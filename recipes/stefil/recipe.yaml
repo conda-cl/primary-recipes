@@ -1,0 +1,42 @@
+package:
+  name: stefil
+  version: "0.0.0.2018.11.02"
+
+source:
+  git: https://gitlab.common-lisp.net/stefil/stefil.git
+  rev: 0398548ec95dceb50fc2c2c03e5fb0ce49b86c7a
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/stefil"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - slime
+    - alexandria
+    - metabang-bind
+    - iterate
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "stefil")'
+          --eval '(asdf:test-system "stefil")'
+    requirements:
+      run:
+        - sbcl
+
+about:
+  repository: https://gitlab.common-lisp.net/stefil/stefil.git
+  homepage: https://stefil.common-lisp.dev/index-old.shtml
+  license: BSD-2-Clause
+  summary: stefil is obsolete. Use hu.dwim.stefil
+  description: |
+    <No description provided.>

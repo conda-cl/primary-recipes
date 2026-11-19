@@ -1,0 +1,52 @@
+package:
+  name: xsubseq
+  version: "0.0.0.2017.08.03"
+
+source:
+  git: https://github.com/fukamachi/xsubseq
+  rev: 5ce430b3da5cda3a73b9cf5cee4df2843034422b
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/xsubseq"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "xsubseq")'
+          --eval '(asdf:test-system "xsubseq")'
+    requirements:
+      run:
+        - sbcl
+        - cl-prove
+
+about:
+  repository: https://github.com/fukamachi/xsubseq
+  documentation: https://github.com/fukamachi/xsubseq/blob/master/README.markdown
+  license: BSD-2-Clause
+  summary: Efficient way to use "subseq"s in Common Lisp
+  description: |
+    XSubseq provides functions to be able to handle "subseq"s more effieiently. As Common Lisp's `subseq` copies the data every time, "subseq" and "concatenate" code is very inefficient like the following code.
+
+    ```lisp
+    (let ((result (make-array 0 :element-type '(unsigned-byte 8))))
+      (lambda (data start end)
+        (setf result (concatenate '(simple-array (unsigned-byte 8) (\*))
+                                  result
+                                  (subseq data start end)))
+        result))
+    ```
+
+    XSubseq delays the copying until it is actually needed.
+
+    See the [documentation]()https://github.com/fukamachi/xsubseq/blob/master/README.markdown for more information.

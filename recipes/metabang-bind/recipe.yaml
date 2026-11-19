@@ -1,0 +1,50 @@
+package:
+  name: metabang-bind
+  version: "0.0.0.2026.06.20"
+
+source:
+  git: https://github.com/hraban/metabang-bind
+  rev: af3f67d7decc15a36faf64170c5ff940ddc1b9c7
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/metabang-bind"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "metabang-bind")'
+          --eval '(asdf:test-system "metabang-bind")'
+    requirements:
+      run:
+        - sbcl
+        - cl-lift
+
+about:
+  repository: https://github.com/hraban/metabang-bind
+  homepage: https://metabang-bind.common-lisp.dev/
+  documentation: https://metabang-bind.common-lisp.dev/user-guide.html
+  license: MIT
+  summary: bind is let and much much more
+  description: |
+    Bind extends the idea of of `let` and destructing to provide a uniform syntax for all your accessor needs. It combines _let_, _destructuring-bind_, `with-slots`, `with-accessors`, structure editing, property or association-lists, and _multiple-value-bind_ and a whole lot more into a single form. The [user guide](https://metabang-bind.common-lisp.dev/user-guide.html) has all the details but here is example to whet your appetite:
+
+    ```lisp
+    (bind ((a 2)
+           ((b &rest args &key (c 2) &allow-other-keys) '(:a :c 5 :d 10 :e 54))
+           ((:values d e) (truncate 4.5)))
+      (list a b c d e args))
+    ==> (2 :A 5 4 0.5 (:C 5 :D 10 :E 54))
+    ```
+
+    Bind is especially handy when you have more than one layer of `multiple-value-bind` or `destructuring-bind`. Since `bind` is a single form, you don't end up too far off to the right in editor land.

@@ -1,0 +1,57 @@
+package:
+  name: log4cl
+  version: "0.0.0.2023.03.26"
+
+source:
+  git: https://github.com/sharplispers/log4cl/
+  rev: fe3da517147d023029782ced7cd989ba24f1e62d
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/log4cl"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - bordeaux-threads
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "log4cl")'
+          --eval '(asdf:test-system "log4cl")'
+    requirements:
+      run:
+        - sbcl
+        - stefil
+
+about:
+  repository: https://github.com/sharplispers/log4cl/
+  documentation: https://github.com/sharplispers/log4cl/blob/master/README.md
+  license: Apache-2.0
+  summary: Common Lisp logging framework, modeled after Log4J
+  description: |
+    Example:
+
+    ```lisp
+    (progn
+      (log:info "I just ate a ~5f, feeling tired" pi)
+      (when (log:debug)
+        (dotimes (sheep 3)
+          (log:debug sheep "zzz")))
+      (log:warn "doh fell asleep for" (random 10) "minutes"))
+    ```
+
+    You can notice several things right away.
+
+    -   You can intermix strings and expressions, and expressions will be printed as their un-evaluated form as well as the their value; using a constant `FORMAT` control string as first argument automatically switches to `FORMAT` mode.
+    -   Log statements without arguments, turn into conditional expression that tells you if logging is enabled or not
+    -   The log output contains some headers in addition to the raw log message, such as the [log level](https://github.com/sharplispers/log4cl/#orgfd0db44) that message was submitted with, the time of the message as well as what looks like the name of the current package, and (If you have Log4Slime loaded and turned on), these headers use different faces from actual log message.
+
+    See the [documentation](https://github.com/sharplispers/log4cl/blob/master/README.md) for more information.
