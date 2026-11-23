@@ -6,10 +6,15 @@ source:
   git: https://github.com/melisgl/dref
   rev: 313f1ec8a5111a1005ddd82f3709714c66ff9c73
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/dref"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:
