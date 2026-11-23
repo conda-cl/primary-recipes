@@ -1,10 +1,10 @@
 package:
   name: cl-autoload
-  version: "0.0.0.2026.10.21"
+  version: "0.0.0.2026.11.13"
 
 source:
   git: https://github.com/melisgl/autoload
-  rev: 46ddc44c13d97db6480677562e72cac93a01e02b
+  rev: f81f44fcde569ab202052c09a8ccaab308ae66ed
   submodules: false
 
 build:

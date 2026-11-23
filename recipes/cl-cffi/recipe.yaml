@@ -1,10 +1,10 @@
 recipe:
   name: cl-cffi
-  version: "0.24.1.2026.08.21"
+  version: "0.24.1.2026.11.22"
 
 source:
   git: https://github.com/cffi/cffi
-  rev: 787d3cd94404f85c0324b0f8d6b9c535fc091720
+  rev: 8df61e939731f4c97666e0cda89f4006a11c1c91
   submodules: false
 
 build:

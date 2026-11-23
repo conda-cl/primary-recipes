@@ -1,10 +1,10 @@
 package:
   name: cl-dref
-  version: "0.0.0.2026.07.29"
+  version: "0.0.0.2026.11.14"
 
 source:
   git: https://github.com/melisgl/dref
-  rev: 8c85a95ac1e306c8a90ca247f3c1f9eda15a9ed4
+  rev: 313f1ec8a5111a1005ddd82f3709714c66ff9c73
   submodules: false
 
 build:
