@@ -1,0 +1,61 @@
+package:
+  name: smart-buffer
+  version: "0.0.0.2021.10.18"
+
+source:
+  git: https://github.com/fukamachi/smart-buffer
+  rev: 619759d8a6f821773bbc65c0bda553d30e51e6f3
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/smart-buffer"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - xsubseq
+    - flexi-streams
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "smart-buffer")'
+          --eval '(asdf:test-system "smart-buffer-test")'
+    requirements:
+      run:
+        - sbcl
+        - cl-babel
+        - cl-prove
+
+about:
+  repository: https://github.com/fukamachi/smart-buffer
+  documentation: https://github.com/fukamachi/smart-buffer/blob/master/README.markdown
+  license: BSD-3-Clause
+  summary: Smart octets buffer.
+  description: |
+    Smart-buffer provides an output buffer which changes the destination depending on content size.
+
+    -   In-memory buffer for small data
+    -   Temporary files on disk for big data
+
+    In-memory buffer is fast to read/write, however, it consumes much memory if the data can be large. On the other hand, files on disk are slower. Smart-buffer would be useful when the buffer must satisfy these two contradicting demands.
+
+    ## Usage
+
+    `with-smart-buffer` returns an in-memory stream or a file stream.
+
+    ```lisp
+    (with-smart-buffer (buffer)
+      (write-to-buffer buffer (flex:string-to-octets "foobar")))
+    ;\=> #<FLEXI-STREAMS::VECTOR-INPUT-STREAM {100456A9A3}>
+
+    (with-smart-buffer (buffer :memory-limit 3)
+      (write-to-buffer buffer (flex:string-to-octets "foobar")))
+    ;\=> #<SB-SYS:FD-STREAM for "file /private/var/folders/x3/8n07clk15tq3m4y6\_yrmjy6c0000gn/T/tmpAR3FSGEY.tmp" {1005D06503}>
+    ```

@@ -1,0 +1,53 @@
+package:
+  name: fast-http
+  version: "0.0.0.2026.11.13"
+
+source:
+  git: https://github.com/fukamachi/fast-http
+  rev: e97c4bb08a8b96bab52b184aa4b059fd479815f4
+  submodules: false
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/fast-http"
+    - mkdir -p "$DEST"
+    - cp -r . "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - cl-babel
+    - cl-utilities
+    - alexandria
+    - proc-parse
+    - xsubseq
+    - log4cl
+    - smart-buffer
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "fast-http")'
+          --eval '(asdf:test-system "fast-http")'
+    requirements:
+      run:
+        - sbcl
+        - cl-prove
+
+about:
+  repository: https://github.com/fukamachi/fast-http
+  documentation: https://github.com/fukamachi/fast-http/blob/master/README.markdown
+  license: MIT
+  summary: A fast HTTP request/response parser for Common Lisp.
+  description: |
+    This is a fast HTTP request/response protocol parser for Common Lisp.
+
+    -   Parses both HTTP requests and responses.
+    -   Handles persistent streams (keep-alive).
+    -   Decodes chunked encoding.
+    -   Exports low-level APIs which don't any memory allocations during parsing.
+
+    See the [documentation](https://github.com/fukamachi/fast-http/blob/master/README.markdown) for more information.
