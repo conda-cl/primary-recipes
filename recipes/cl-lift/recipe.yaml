@@ -6,10 +6,15 @@ source:
   git: https://github.com/hraban/lift
   rev: a7941845a9de72be60e66ea941aa34cbee35bf23
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/lift"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

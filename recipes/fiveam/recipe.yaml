@@ -6,11 +6,16 @@ source:
   git: https://github.com/lispci/fiveam
   rev: 458c62a10358d2a17a5d7ac6c3935d1697eb29a2
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/fiveam"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

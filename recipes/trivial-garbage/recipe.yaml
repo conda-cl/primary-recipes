@@ -6,10 +6,15 @@ source:
   git: https://github.com/trivial-garbage/trivial-garbage.git
   rev: f0663f7b0c900ed78ac19f6db306e7c6cac999fd
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/trivial-garbage"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

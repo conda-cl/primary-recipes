@@ -6,11 +6,16 @@ source:
   git: https://github.com/melisgl/autoload
   rev: f81f44fcde569ab202052c09a8ccaab308ae66ed
   submodules: false
+  target_directory: src
 
 build:
   number: 0
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/autoload"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

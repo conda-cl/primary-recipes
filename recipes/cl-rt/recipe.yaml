@@ -6,10 +6,15 @@ source:
   git: http://git.kpe.io/rt.git
   rev: a6a7503a0b47953bc7579c90f02a6dba1f6e4c5a
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/rt"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

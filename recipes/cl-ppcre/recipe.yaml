@@ -6,10 +6,15 @@ source:
   git: https://github.com/edicl/cl-ppcre.git
   rev: 80fb19d104647a2c4efd5f66f65811948bf8156b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/cl-ppcre"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

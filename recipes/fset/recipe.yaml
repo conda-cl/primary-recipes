@@ -10,7 +10,11 @@ source:
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/fset"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

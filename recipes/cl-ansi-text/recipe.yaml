@@ -6,10 +6,15 @@ source:
   git: https://github.com/pnathan/cl-ansi-text
   rev: 9825f96392daef4d7c0feaabbe71352edf379e27
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/cl-ansi-text"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

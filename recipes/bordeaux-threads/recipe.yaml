@@ -6,11 +6,16 @@ source:
   git: https://github.com/sionescu/bordeaux-threads.git
   rev: 9bef85bbcade4ac49a1366ac80dae06ce490a7de
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/bordeaux-threads"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

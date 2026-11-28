@@ -6,11 +6,16 @@ source:
   git: https://github.com/sharplispers/parse-number
   rev: ca70f7120309eb42bf173ab8764c560aac30e9fc
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/parse-number"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

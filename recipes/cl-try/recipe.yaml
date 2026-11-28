@@ -6,10 +6,15 @@ source:
   git: https://github.com/melisgl/try
   rev: 91bd78de512c2f29d5f5d905f435432a3463ba6a
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/try"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

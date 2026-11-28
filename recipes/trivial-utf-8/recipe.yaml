@@ -6,10 +6,15 @@ source:
   git: https://gitlab.common-lisp.net/trivial-utf-8/trivial-utf-8
   rev: a017cfabbbec69e06c68ae5655fac50e4dc921cb
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/trivial-utf-8"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

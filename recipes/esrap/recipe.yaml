@@ -6,10 +6,15 @@ source:
   git: https://github.com/scymtym/esrap
   rev: 54debc55fad878e5632b81cf093bf206f4735167
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/esrap"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

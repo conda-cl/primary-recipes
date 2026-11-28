@@ -6,10 +6,15 @@ source:
   git: https://codeberg.org/cage/cl-colors2
   rev: 2ac58986059d1717abbb75636ce7c3511813f9d9
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/cl-colors2"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

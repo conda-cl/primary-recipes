@@ -6,10 +6,15 @@ source:
   git: https://codeberg.org/cage/cl-colors-ng
   rev: 310e6495e2658d33a7500455fd461074748ef805
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/cl-colors-ng"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

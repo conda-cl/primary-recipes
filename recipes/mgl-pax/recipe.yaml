@@ -6,10 +6,15 @@ source:
   git: https://github.com/melisgl/mgl-pax
   rev: 7ed66c6e815922dc9fefbe104f43e66c7ec1a14d
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/mgl-pax"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

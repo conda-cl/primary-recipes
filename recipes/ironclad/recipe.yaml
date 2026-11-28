@@ -6,11 +6,16 @@ source:
   git: https://github.com/sharplispers/ironclad
   rev: bf43cbc4c9d5f014b0ebe7033be2979a346b6c73
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/ironclad"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

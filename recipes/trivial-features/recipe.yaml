@@ -6,10 +6,15 @@ source:
   git: https://github.com/trivial-features/trivial-features
   rev: 828246a1c1efdcad94c1ba2f2a210bb9cb4cde3e
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/trivial-features"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

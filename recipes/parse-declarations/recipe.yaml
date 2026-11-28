@@ -6,10 +6,15 @@ source:
   git: https://gitlab.common-lisp.net/parse-declarations/parse-declarations
   rev: 549aebbfb9403a7fe948654126b9c814f443f4f2
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/parse-declarations"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

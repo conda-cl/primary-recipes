@@ -6,10 +6,15 @@ source:
   git: https://github.com/edicl/cl-who
   rev: 819de0f9e250185ecef3511caf6aea6a25845a1c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/cl-who"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

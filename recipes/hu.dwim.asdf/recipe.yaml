@@ -6,10 +6,15 @@ source:
   git: https://github.com/hu-dwim/hu.dwim.asdf
   rev: 87548f0b0ae7e6acff3782981bac39bacc801a36
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/hu.dwim.asdf"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

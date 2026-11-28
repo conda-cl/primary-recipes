@@ -6,10 +6,15 @@ source:
   git: https://github.com/didierverna/asdf-flv
   rev: 3f1de416f7f40a39c47f08335c710a884ece36b3
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/asdf-flv"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

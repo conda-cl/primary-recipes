@@ -6,10 +6,15 @@ source:
   git: https://github.com/melisgl/named-readtables
   rev: 9b774b51a08124c41881f10b30fb33425a3e6085
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/named-readtables"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

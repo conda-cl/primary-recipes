@@ -3,7 +3,7 @@ set -euo pipefail
 
 DEST="$PREFIX/common-lisp/cl-isocline"
 mkdir -p "$DEST"
-cp -r . "$DEST/"
+cp -r src/. "$DEST/"
 rm -rf "$DEST/.git"
 
 case "$target_platform" in

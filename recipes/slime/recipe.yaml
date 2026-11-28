@@ -6,10 +6,15 @@ source:
   git: https://github.com/slime/slime.git
   rev: 2fd4c2f08bf335872b8fff046f25b05179fb8571
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/slime"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

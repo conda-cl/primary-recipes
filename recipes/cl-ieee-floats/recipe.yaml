@@ -6,10 +6,15 @@ source:
   git: https://github.com/marijnh/ieee-floats
   rev: 9566ce8adfb299faef803d95736c780413a1373c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/ieee-floats"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

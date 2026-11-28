@@ -6,11 +6,16 @@ source:
   git: https://github.com/sharplispers/split-sequence
   rev: b9ab94ed1b6e5f62f7605bfa70236b3ca9ed453b
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/split-sequence"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

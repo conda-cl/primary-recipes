@@ -6,10 +6,15 @@ source:
   git: https://codeberg.org/cage/clunit2/
   rev: 9bbacba383f69a76580d899d1e3d8d300aa639d5
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/clunit2"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

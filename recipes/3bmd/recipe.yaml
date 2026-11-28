@@ -10,7 +10,7 @@ source:
 
 build:
   noarch: generic
-  script: build.sh
+  script:
     - DEST="$PREFIX/common-lisp/3bmd"
     - mkdir -p "$DEST"
     - cp -r src/. "$DEST/"

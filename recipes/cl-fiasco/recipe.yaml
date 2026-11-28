@@ -6,10 +6,15 @@ source:
   git: https://github.com/joaotavora/fiasco
   rev: bb47d2fef4eb24cc16badc1c9a73d73c3a7e18f5
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/fiasco"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

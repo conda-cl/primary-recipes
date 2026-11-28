@@ -6,10 +6,15 @@ source:
   git: https://github.com/cl-babel/babel.git
   rev: 4eaf3f228be4f6860ccc0b0fbb4c1781a1ee6597
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/babel"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

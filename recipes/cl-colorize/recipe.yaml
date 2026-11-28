@@ -6,10 +6,15 @@ source:
   git: https://github.com/kingcons/colorize
   rev: c41fcc5833ebcf184f48aaf31ab89a9a1c230464
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/colorize"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

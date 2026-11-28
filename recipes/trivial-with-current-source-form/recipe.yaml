@@ -6,10 +6,15 @@ source:
   git: https://github.com/scymtym/trivial-with-current-source-form
   rev: d00f7abcbb127969884ea639a334827c3b5a0ad2
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/trivial-with-current-source-form"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

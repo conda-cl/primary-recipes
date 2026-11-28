@@ -6,11 +6,16 @@ source:
   git: https://github.com/spwhitton/anaphora
   rev: bb654f815ef4b675e7dec2cf2c091ce4806d3b12
   submodules: false
+  target_directory: src
 
 build:
   number: 1
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/anaphora"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

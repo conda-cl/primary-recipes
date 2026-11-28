@@ -6,10 +6,15 @@ source:
   git: https://github.com/hraban/trivial-backtrace.git
   rev: 7f90b4a4144775cca0728791e4b92ac2557b07a1
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/trivial-backtrace"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

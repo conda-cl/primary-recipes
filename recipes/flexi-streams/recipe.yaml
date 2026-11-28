@@ -6,10 +6,15 @@ source:
   git: https://github.com/edicl/flexi-streams.git
   rev: 4951d575b8f73270802a03cc5812b8310409caa9
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/flexi-streams"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

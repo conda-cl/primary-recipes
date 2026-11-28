@@ -6,10 +6,15 @@ source:
   git: https://github.com/fukamachi/prove
   rev: 5d71f02795b89e36f34e8c7d50e69b67ec6ca2de
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/prove"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:
