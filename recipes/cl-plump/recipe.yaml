@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/plump
   rev: 45fb7ffd35640d02f54104d568b42a280ffe205c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/plump"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

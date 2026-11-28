@@ -6,13 +6,14 @@ source:
   git: https://github.com/vindarel/cl-str
   rev: 69ef8b4111398ecf530b1303d8644976d1517c53
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-str"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

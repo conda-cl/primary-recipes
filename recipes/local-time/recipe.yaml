@@ -6,13 +6,14 @@ source:
   git: https://github.com/sharplispers/local-time
   rev: 59d93f7fdaa45b7cad6c26ac4494e8efb9e16e02
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/local-time"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

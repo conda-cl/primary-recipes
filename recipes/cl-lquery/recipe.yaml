@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/lquery
   rev: 08c9cb6c2b169bf71d4444bc80e87e5b19f8499c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/usocket"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

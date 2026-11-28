@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/lambda-fiddle
   rev: 064189b780eed4df0e143134a12c6b486876f17e
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/lambda-fiddle"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

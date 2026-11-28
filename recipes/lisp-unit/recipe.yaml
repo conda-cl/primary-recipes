@@ -6,13 +6,14 @@ source:
   git: https://github.com/OdonataResearchLLC/lisp-unit
   rev: 89653a232626b67400bf9a941f9b367da38d3815
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/lisp-unit"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

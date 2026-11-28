@@ -6,6 +6,7 @@ source:
   git: https://github.com/fare/fare-utils
   rev: 2f9c48a23a5c0802566d869d73a58471c05e63f1
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
@@ -13,7 +14,6 @@ build:
 
 requirements:
   run:
-    - sbcl
     - cl-asdf
     - trivia
 
@@ -25,6 +25,7 @@ tests:
           --eval '(asdf:test-system "fare-utils")'
     requirements:
       run:
+        - sbcl
         - hu.dwim.stefil
 
 about:

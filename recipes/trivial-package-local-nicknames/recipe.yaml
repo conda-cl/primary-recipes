@@ -6,13 +6,14 @@ source:
   git: https://github.com/phoe/trivial-package-local-nicknames
   rev: 89141d409a75dc72db968204a3bf5de836dd66cc
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/trivial-package-local-nicknames"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

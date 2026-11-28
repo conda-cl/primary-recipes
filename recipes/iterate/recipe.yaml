@@ -6,13 +6,14 @@ source:
   git: https://gitlab.common-lisp.net/iterate/iterate.git
   rev: d27d7ff4821b9d8b011afaaa866d7993942430f4
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/iterate"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

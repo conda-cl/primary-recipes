@@ -6,13 +6,14 @@ source:
   git: https://github.com/sharplispers/trivial-octet-streams
   rev: 422a54c65d92ed40be39a47d65c1e46e1258fffd
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/trivial-octet-streams"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

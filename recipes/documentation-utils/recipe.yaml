@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/documentation-utils.git
   rev: cd5b506c7aa555dea0cc0785f36256348c9e839d
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/documentation-utils"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

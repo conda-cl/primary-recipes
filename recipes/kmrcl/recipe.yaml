@@ -6,13 +6,14 @@ source:
   git: https://github.com/plops/kmrcl
   rev: edef817e4ca48395f6e943210b6b9ffaff5bd669
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/kmrcl"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

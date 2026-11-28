@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/xsubseq
   rev: 5ce430b3da5cda3a73b9cf5cee4df2843034422b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/xsubseq"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

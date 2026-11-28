@@ -6,13 +6,14 @@ source:
   git: https://github.com/s-expressionists/Concrete-Syntax-Tree
   rev: 85c04b77f9e7b3c8349d454490139c50b014648c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/concrete-syntax-tree"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

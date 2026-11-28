@@ -6,13 +6,14 @@ source:
   git: https://github.com/sharplispers/cl-json
   rev: 994dd38c94344383f39f95d75987f6dc47a0cca1
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-json"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/smart-buffer
   rev: 619759d8a6f821773bbc65c0bda553d30e51e6f3
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/smart-buffer"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

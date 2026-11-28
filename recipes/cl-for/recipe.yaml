@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/for.git
   rev: cbb82c449a3d13ce8b9f803ca5a5676c75b61d41
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/for"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

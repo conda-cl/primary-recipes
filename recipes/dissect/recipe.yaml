@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/dissect
   rev: 05972c0ae65407e8c71e06ab0a14e2b57a359796
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/dissect"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

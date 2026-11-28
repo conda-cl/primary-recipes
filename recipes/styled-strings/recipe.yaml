@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/digikar/styled-strings.git
   rev: f2918fb08f2d87a7d84d67a462c8203478de8cd5
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/styled-strings"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/m2ym/trivial-types
   rev: ee869f2b7504d8aa9a74403641a5b42b16f47d88
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/trivial-types"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/sharplispers/log4cl/
   rev: fe3da517147d023029782ced7cd989ba24f1e62d
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/log4cl"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

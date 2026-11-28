@@ -6,10 +6,15 @@ source:
   git: https://gitlab.common-lisp.net/alexandria/alexandria.git
   rev: f283e25efbe9f4323419a138b22ad2fc027f6641
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
-  script: build.sh
+  script:
+    - DEST="$PREFIX/common-lisp/alexandria"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
 
 requirements:
   run:

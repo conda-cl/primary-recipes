@@ -6,13 +6,14 @@ source:
   git: https://github.com/dmitryvk/cl-sqlite.git
   rev: be2fcc193f98e3d5bdc85958a806d612cc48740c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-sqlite"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

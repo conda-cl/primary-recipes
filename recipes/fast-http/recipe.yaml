@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/fast-http
   rev: e97c4bb08a8b96bab52b184aa4b059fd479815f4
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/fast-http"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

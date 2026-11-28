@@ -6,13 +6,14 @@ source:
   git: https://github.com/sharplispers/chipz
   rev: 4ce0bc5c85ea01a56a5d95472cdf8b113633f694
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/chipz"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

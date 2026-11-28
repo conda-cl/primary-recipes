@@ -6,6 +6,7 @@ source:
   git: https://github.com/slburson/fset
   rev: 1af9d2084d94457a2be39d8a6017f760a622c37c
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
@@ -13,7 +14,6 @@ build:
 
 requirements:
   run:
-    - sbcl
     - cl-asdf
     - misc-extensions
     - mt19937
@@ -25,6 +25,9 @@ tests:
           --eval '(require :asdf)'
           --eval '(asdf:load-system "fset")'
           --eval '(asdf:test-system "fset")'
+    requirements:
+      run:
+        - sbcl
 
 about:
   repository: https://github.com/slburson/fset

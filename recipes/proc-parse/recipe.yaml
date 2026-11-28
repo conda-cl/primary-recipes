@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/proc-parse
   rev: 3afe2b76f42f481f44a0a495256f7abeb69cef27
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/proc-parse"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/m2ym/cl-syntax
   rev: 03f0c329bbd55b8622c37161e6278366525e2ccc
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-syntax"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

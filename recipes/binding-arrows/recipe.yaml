@@ -6,13 +6,14 @@ source:
   git: https://github.com/phoe/binding-arrows.git
   rev: 46bcba8bb1ff27cd5caab3bda36f000d0489a4f2
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/binding-arrows"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

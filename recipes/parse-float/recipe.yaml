@@ -6,13 +6,14 @@ source:
   git: https://github.com/soemraws/parse-float
   rev: 622e582260a848fbe45e2de88b2a6f98540d8624
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/parse-float"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

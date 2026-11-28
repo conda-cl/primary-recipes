@@ -6,13 +6,14 @@ source:
   git: https://github.com/pocket7878/kebab
   rev: e7f77644c4e46131e7b8039d191d35fe6211f31b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/kebab"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

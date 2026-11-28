@@ -6,6 +6,7 @@ source:
   git: https://github.com/digikar99/cl-docsearch
   rev: eccf1516cb896b64b1ac8b16a28cf186495b5e3e
   submodules: false
+  target_directory: src
 
 outputs:
   - package:
@@ -15,7 +16,7 @@ outputs:
       script:
         - DEST="$PREFIX/common-lisp/cl-docsearch"
         - mkdir -p "$DEST"
-        - cp -r . "$DEST/"
+        - cp -r src/. "$DEST/"
         - rm -rf "$DEST/.git"
     requirements:
       run:
@@ -33,7 +34,7 @@ outputs:
       script:
         - DEST="$PREFIX/common-lisp/cl-docsearch"
         - mkdir -p "$DEST"
-        - cp -r . "$DEST/"
+        - cp -r src/. "$DEST/"
         - rm -rf "$DEST/.git"
     requirements:
       run:

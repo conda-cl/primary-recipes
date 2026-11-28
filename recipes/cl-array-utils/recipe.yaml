@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/array-utils
   rev: 16e108a516a1e6662adaa59f05841b8d251c250f
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/array-utils"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

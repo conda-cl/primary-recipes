@@ -6,6 +6,7 @@ source:
   git: https://github.com/rudolfochrist/cl-change-case
   rev: adaced7ff8f5445e914861d3bfba53e52e817535
   submodules: false
+  target_directory: src
 
 build:
   number: 1
@@ -13,7 +14,7 @@ build:
   script:
     - DEST="$PREFIX/common-lisp/cl-change-case"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

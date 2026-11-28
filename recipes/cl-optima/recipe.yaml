@@ -6,6 +6,7 @@ source:
   git: https://github.com/m2ym/optima
   rev: 373b245b928c1a5cce91a6cb5bfe5dd77eb36195
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic

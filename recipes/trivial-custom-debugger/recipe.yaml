@@ -6,13 +6,14 @@ source:
   git: https://github.com/phoe/trivial-custom-debugger.git
   rev: 802473c75d9db625b8f37b05c95dde47b67c52fa
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/trivial-custom-debugger"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

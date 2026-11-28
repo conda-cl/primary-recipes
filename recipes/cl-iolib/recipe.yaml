@@ -6,13 +6,14 @@ source:
   git: https://github.com/sionescu/iolib
   rev: 48ae8efa1ad8c8192e462c782b526e0f321ee141
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/iolib"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

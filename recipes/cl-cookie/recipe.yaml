@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/cl-cookie
   rev: 355f9c13b3e6c61cb994bb1b03f34ba7ff26b165
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-cookie"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

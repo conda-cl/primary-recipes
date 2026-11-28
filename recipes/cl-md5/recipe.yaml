@@ -6,6 +6,7 @@ source:
   git: https://github.com/pmai/md5
   rev: 906593fa6f4c3bb351cd02dbb6509062aacdaaf6
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic

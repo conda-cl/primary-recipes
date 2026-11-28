@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/CLSS
   rev: cd5f603e8207ec23c147c5cfda636ef8273a7525
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/clss"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

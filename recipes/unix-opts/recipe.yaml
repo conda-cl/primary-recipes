@@ -6,13 +6,14 @@ source:
   git: https://github.com/libre-man/unix-opts
   rev: 0e61f34b2ecf62288437810d4abb31e572048b04
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/unix-opts"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

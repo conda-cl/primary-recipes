@@ -6,6 +6,7 @@ source:
   git: https://github.com/phmarek/yason
   rev: ea16bc5c5ad099322bffc77686f6e9a67e68a6c1
   submodules: false
+  target_directory: src
 
 build:
   number: 0
@@ -13,7 +14,7 @@ build:
   script:
     - DEST="$PREFIX/common-lisp/yason"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

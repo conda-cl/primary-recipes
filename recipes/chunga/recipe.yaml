@@ -6,13 +6,14 @@ source:
   git: https://github.com/edicl/chunga/
   rev: 1310e96cc3c09c829ff673806f3b476ef4d8482b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/chunga"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

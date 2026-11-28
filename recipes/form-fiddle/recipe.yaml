@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/form-fiddle
   rev: a4481ccd10a01bcc89bcc66c2e7c9b260332a82b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/form-fiddle"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

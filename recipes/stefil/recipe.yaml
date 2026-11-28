@@ -6,13 +6,14 @@ source:
   git: https://gitlab.common-lisp.net/stefil/stefil.git
   rev: 0398548ec95dceb50fc2c2c03e5fb0ce49b86c7a
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/stefil"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

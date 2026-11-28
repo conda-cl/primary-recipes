@@ -6,13 +6,14 @@ source:
   git: https://github.com/robert-strandh/Acclimation
   rev: 9339b92e16e6a6784488f8bac82c189ae4bab4aa
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/acclimation"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/Zulu-Inuoe/jzon
   rev: 18959fbef1af5dde022f45f91c24f94e99e6abcb
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/jzon"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

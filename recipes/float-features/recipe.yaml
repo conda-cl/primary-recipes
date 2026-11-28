@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/float-features.git
   rev: ee189527ac587756c231ed3ddb1cb0a7238dc2eb
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/float-features"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

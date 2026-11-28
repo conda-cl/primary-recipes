@@ -6,13 +6,14 @@ source:
   git: https://github.com/sabracrolleton/uax-15
   rev: 2226aa32584550aa7b772cb59236eab14ac4b6d8
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/uax-15"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

@@ -6,13 +6,14 @@ source:
   git: https://github.com/antifuchs/idna
   rev: a9ca49fb9a9c75dc27e431c052d5ef0dde44586e
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/idna"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

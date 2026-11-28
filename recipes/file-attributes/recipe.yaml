@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/file-attributes.git
   rev: 531dbc87525c0f1051ac70612d8ace3e2d866c59
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/file-attributes"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

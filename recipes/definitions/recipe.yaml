@@ -6,13 +6,14 @@ source:
   git: https://codeberg.org/shinmera/definitions.git
   rev: 869796051d97bf67779f192733d52714929b48f1
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/definitions"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

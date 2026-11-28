@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/quri
   rev: 903c8a317bbdd66536a5bf25133e738efd9c7eaf
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/quri"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

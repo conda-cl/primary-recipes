@@ -6,13 +6,14 @@ source:
   git: https://github.com/fukamachi/assoc-utils
   rev: b14ab685231ebd924fc84ffd6099b2819ebcb7c7
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/assoc-utils"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

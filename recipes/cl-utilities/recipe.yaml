@@ -6,13 +6,14 @@ source:
   git: https://gitlab.common-lisp.net/cl-utilities/cl-utilities.git
   rev: dce2d2f6387091ea90357a130fa6d13a6776884b
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/cl-utilities"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

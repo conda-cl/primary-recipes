@@ -4,15 +4,16 @@ package:
 
 source:
   git: https://github.com/sionescu/swap-bytes
-  rev: 4f1f90284a0d73e931aeca0f0ee1d7884572fd34
+  rev: b35bbcd820ec6bd7c43ce281a1b5073323c2a1b3
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/swap-bytes"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:

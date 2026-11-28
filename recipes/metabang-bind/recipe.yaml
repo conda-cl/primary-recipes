@@ -6,13 +6,14 @@ source:
   git: https://github.com/hraban/metabang-bind
   rev: af3f67d7decc15a36faf64170c5ff940ddc1b9c7
   submodules: false
+  target_directory: src
 
 build:
   noarch: generic
   script:
     - DEST="$PREFIX/common-lisp/metabang-bind"
     - mkdir -p "$DEST"
-    - cp -r . "$DEST/"
+    - cp -r src/. "$DEST/"
     - rm -rf "$DEST/.git"
 
 requirements:
