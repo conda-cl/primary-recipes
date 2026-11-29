@@ -3,4 +3,6 @@
                "cl-ppcre"
                "let-plus")
   :pathname #p"src/"
-  :components ((:file "package")))
+  :serial t
+  :components ((:file "package")
+               (:file "update")))
