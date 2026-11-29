@@ -1,0 +1,40 @@
+package:
+  name: nonreader-interpol
+  version: 2026.11.29
+
+source:
+  git: https://codeberg.org/digikar/nonreader-interpol.git
+  rev: 410de2837c8cf7220e97609b49a389e9ac3d241a
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/nonreader-interpol"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - alexandria
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "nonreader-interpol")'
+          --eval '(asdf:test-system "nonreader-interpol")'
+    requirements:
+      run:
+        - sbcl
+
+about:
+  repository: https://codeberg.org/digikar/nonreader-interpol.git
+  documentation: https://codeberg.org/digikar/nonreader-interpol
+  license: MIT
+  summary: Substitute strings with named arguments without using reader macros
+  description: |
+    No description provided.
