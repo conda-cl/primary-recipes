@@ -1,0 +1,37 @@
+package:
+  name: ${name}
+  version: ${version}
+
+source:
+  git: ${git}
+  rev: ${rev}
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/${system}"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:${(format nil "~{~%    - ~A~}" requirements)}
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "${system}")'
+          --eval '(asdf:test-system "${system}")'
+    requirements:
+      run:${(format nil "~{~%        - ~A~}" test-requirements)}
+
+about:
+  repository: ${git}
+  documentation: ${(or documentation "<documentation>")}
+  license: ${(or license "<license>")}
+  summary: ${(or summary "<summary>")}
+  description: |
+    No description provided.

@@ -1,3 +1,4 @@
 (cl:defpackage :rattler-recipe-manager
   (:use :cl :let-plus)
-  (:export #:update-recipe))
+  (:export #:generate-recipe
+           #:update-recipe))

@@ -6,6 +6,7 @@ platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
+rattler-recipe-manager = """sbcl --no-userinit --eval '(require :asdf)' --eval '(asdf:load-system "rattler-recipe-manager")' --eval '(in-package :rattler-recipe-manager)'"""
 
 [dependencies]
 sbcl = ">=2.6.9,<3"
