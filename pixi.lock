@@ -26,6 +26,7 @@ environments:
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/cl-ppcre-2.1.2-h4616a5c_0.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/flexi-streams-1.0.20-h4616a5c_0.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/let-plus-0.0.0.2018.03.07-h4616a5c_0.conda
+      - conda: https://prefix.dev/common-lisp/common-lisp/noarch/nonreader-interpol-2026.11.29-h4616a5c_0.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/trivial-gray-streams-0.0.0.2026.08.17-h4616a5c_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -173,6 +174,16 @@ packages:
   run_exports: {}
   size: 15453
   timestamp: 1791233673569
+- conda: https://prefix.dev/common-lisp/common-lisp/noarch/nonreader-interpol-2026.11.29-h4616a5c_0.conda
+  sha256: 889eddc93f445a542e7913448b6dc4a017510b2cff67cab1370b52d56aa07724
+  md5: a10096d9c1061e65807703951cb2af5c
+  depends:
+  - cl-asdf
+  - alexandria
+  license: MIT
+  run_exports: {}
+  size: 4292
+  timestamp: 1795986105189
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/trivial-gray-streams-0.0.0.2026.08.17-h4616a5c_0.conda
   sha256: 5ef8468012e1b7938b078282e647de894198077031dc929eb32ab52c8839df0e
   md5: 706b27293900c18707865ce7213c9845
