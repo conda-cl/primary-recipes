@@ -1,10 +1,10 @@
 package:
   name: named-readtables
-  version: "0.0.0.2026.07.01"
+  version: "0.0.0.2026.12.19"
 
 source:
   git: https://github.com/melisgl/named-readtables
-  rev: 9b774b51a08124c41881f10b30fb33425a3e6085
+  rev: f33f09a4a49e40bc5f5944bdd1dd8d5a4cf4cdf3
   submodules: false
   target_directory: src
 

@@ -1,10 +1,10 @@
 package:
   name: chipz
-  version: "0.0.0.2026.08.21"
+  version: "0.0.0.2026.12.19"
 
 source:
   git: https://github.com/sharplispers/chipz
-  rev: 4ce0bc5c85ea01a56a5d95472cdf8b113633f694
+  rev: 68fe457fdb385bc3ba71631aff098dbdfb9e608b
   submodules: false
   target_directory: src
 

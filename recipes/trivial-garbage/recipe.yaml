@@ -1,10 +1,10 @@
 package:
   name: trivial-garbage
-  version: "0.0.0.2026.08.29"
+  version: "0.0.0.2026.12.18"
 
 source:
   git: https://github.com/trivial-garbage/trivial-garbage.git
-  rev: f0663f7b0c900ed78ac19f6db306e7c6cac999fd
+  rev: 888b2d64a1c615b3e8dcaee0de244374641a0357
   submodules: false
   target_directory: src
 

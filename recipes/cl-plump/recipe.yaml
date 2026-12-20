@@ -1,10 +1,10 @@
 package:
   name: cl-plump
-  version: "0.0.0.2026.04.17"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/plump
-  rev: 45fb7ffd35640d02f54104d568b42a280ffe205c
+  rev: 8ffdf7823f76842883383dfb1b8f34a9ed697d4f
   submodules: false
   target_directory: src
 

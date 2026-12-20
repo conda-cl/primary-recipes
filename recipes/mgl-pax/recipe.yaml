@@ -1,10 +1,10 @@
 package:
   name: mgl-pax
-  version: "0.0.0.2026.11.09"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://github.com/melisgl/mgl-pax
-  rev: 7ed66c6e815922dc9fefbe104f43e66c7ec1a14d
+  rev: 3a76f262ab731af7aded4c77639c7a37a369620c
   submodules: false
   target_directory: src
 

@@ -1,10 +1,10 @@
 package:
   name: file-attributes
-  version: "0.0.0.2025.12.05"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/file-attributes.git
-  rev: 531dbc87525c0f1051ac70612d8ace3e2d866c59
+  rev: 9f80954d00e91fbd3bfdbd6823feeef6b65ff153
   submodules: false
   target_directory: src
 

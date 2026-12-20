@@ -1,10 +1,10 @@
 package:
   name: cl-for
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/for.git
-  rev: cbb82c449a3d13ce8b9f803ca5a5676c75b61d41
+  rev: 52943ce88e2a79b7e6d015c31c9e9307924f60fc
   submodules: false
   target_directory: src
 

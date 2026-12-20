@@ -1,10 +1,10 @@
 package:
   name: closer-mop
-  version: "0.0.0.2026.11.01"
+  version: "0.0.0.2026.12.08"
 
 source:
   git: https://codeberg.org/pcostanza/closer-mop.git
-  rev: 04f89c12b4a327ddf556648721c97633241abe34
+  rev: 497c94b0a269a94cf1251f3cd3e9b3b51859e170
   submodules: false
   target_directory: src
 

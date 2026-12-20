@@ -1,10 +1,10 @@
 package:
   name: cl-array-utils
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/array-utils
-  rev: 16e108a516a1e6662adaa59f05841b8d251c250f
+  rev: 0e92d5b3b02d79bc8149130f608c5f54fd225617
   submodules: false
   target_directory: src
 

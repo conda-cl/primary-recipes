@@ -1,10 +1,10 @@
 package:
   name: float-features
-  version: "0.0.0.2026.10.11"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/float-features.git
-  rev: ee189527ac587756c231ed3ddb1cb0a7238dc2eb
+  rev: 5ddbe5649d61b311a5a3ddb47eaa8350490355fe
   submodules: false
   target_directory: src
 

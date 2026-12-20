@@ -1,10 +1,10 @@
 package:
   name: fare-csv
-  version: "0.0.0.2024.09.16"
+  version: "0.0.0.2026.11.27"
 
 source:
   git: https://gitlab.common-lisp.net/frideau/fare-csv
-  rev: 3ea856ba917a75469cf9fb644b06b80e2a0a82c4
+  rev: 1be3651aad49c1c71ebcfee4c6a58d2057fded89
   submodules: false
   target_directory: src
 

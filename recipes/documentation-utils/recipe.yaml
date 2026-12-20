@@ -1,10 +1,10 @@
 package:
   name: documentation-utils
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/documentation-utils.git
-  rev: cd5b506c7aa555dea0cc0785f36256348c9e839d
+  rev: dcde584aa61f1c73f2851409cbbb1c301efe2845
   submodules: false
   target_directory: src
 

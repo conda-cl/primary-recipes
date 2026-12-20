@@ -1,10 +1,10 @@
 package:
   name: parachute
-  version: "0.0.0.2026.07.26"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/parachute.git
-  rev: c704a926ac215a25364a36b5e1ca73473864e7e3
+  rev: 50a5d0bf8273a77d648086896cd4e9b6454e99a1
   submodules: false
   target_directory: src
 

@@ -1,10 +1,10 @@
 package:
   name: trivial-features
-  version: "0.0.0.2026.09.08"
+  version: "0.0.0.2026.12.18"
 
 source:
   git: https://github.com/trivial-features/trivial-features
-  rev: 828246a1c1efdcad94c1ba2f2a210bb9cb4cde3e
+  rev: a0cac2580de8e4a129485ccf08276a996958fdc0
   submodules: false
   target_directory: src
 

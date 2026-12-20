@@ -1,10 +1,10 @@
 package:
   name: lambda-fiddle
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/lambda-fiddle
-  rev: 064189b780eed4df0e143134a12c6b486876f17e
+  rev: b22b31dd7a8b1457bb339d4c246c6acf32358e86
   submodules: false
   target_directory: src
 

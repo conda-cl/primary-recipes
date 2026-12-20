@@ -1,10 +1,10 @@
 package:
   name: form-fiddle
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/form-fiddle
-  rev: a4481ccd10a01bcc89bcc66c2e7c9b260332a82b
+  rev: 829913b5be6d813b5844e5f6e810c3aed14343d8
   submodules: false
   target_directory: src
 

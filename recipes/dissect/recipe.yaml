@@ -1,10 +1,10 @@
 package:
   name: dissect
-  version: "0.0.0.2026.10.05"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/dissect
-  rev: 05972c0ae65407e8c71e06ab0a14e2b57a359796
+  rev: 4f5f619385254aa16a48e8e3a38c5db560981dd5
   submodules: false
   target_directory: src
 

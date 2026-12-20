@@ -1,10 +1,10 @@
 package:
   name: clss
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/CLSS
-  rev: cd5f603e8207ec23c147c5cfda636ef8273a7525
+  rev: 20e3cf4dc978c2bc1512c3dd47340bea2378eef5
   submodules: false
   target_directory: src
 

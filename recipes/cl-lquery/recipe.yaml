@@ -1,10 +1,10 @@
 package:
   name: cl-lquery
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/lquery
-  rev: 08c9cb6c2b169bf71d4444bc80e87e5b19f8499c
+  rev: 9c791c43259039cdd3d86ba6145bd3776f6b8607
   submodules: false
   target_directory: src
 

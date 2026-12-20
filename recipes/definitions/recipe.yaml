@@ -1,10 +1,10 @@
 package:
   name: definitions
-  version: "0.0.0.2025.08.21"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/definitions.git
-  rev: 869796051d97bf67779f192733d52714929b48f1
+  rev: 5d60647d697e7f55fd61fee31d794e89dbb24a5a
   submodules: false
   target_directory: src
 

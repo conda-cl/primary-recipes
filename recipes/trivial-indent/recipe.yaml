@@ -1,10 +1,10 @@
 package:
   name: trivial-indent
-  version: "0.0.0.2026.10.07"
+  version: "0.0.0.2026.12.17"
 
 source:
   git: https://codeberg.org/shinmera/trivial-indent.git
-  rev: b181b48c7e311f6c5e84421909d5abce2db5b618
+  rev: 4d0efd5929eb56397328f8b8f96a942c1b35665f
   submodules: false
   target_directory: src
 
