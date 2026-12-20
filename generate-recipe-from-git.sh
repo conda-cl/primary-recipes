@@ -16,5 +16,5 @@ pixi run sbcl --noinform --non-interactive \
   --no-sysinit --no-userinit \
   --eval '(require :asdf)' \
   --eval '(asdf:load-system "rattler-recipe-manager")' \
-  --eval "(rattler-recipe-manager:generate-recipe \"$PKG_NAME\" \"$REPO_URL\")"'' \
+  --eval "(rattler-recipe-manager:generate-recipe \"$PKG_NAME\" \"$REPO_URL\" :ref \"$REF\")"'' \
   --end-toplevel-options "$@"

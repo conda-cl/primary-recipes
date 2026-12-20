@@ -10,5 +10,4 @@
                (:static-file "recipe-template.txt")
                (:file "recipe")
                (:file "generate")
-               ;; (:file "update")
-               ))
+               (:file "update")))

@@ -16,7 +16,7 @@
   (case (count #\. version)
     (5
      (if (uiop:string-prefix-p "0.0.0" version)
-         :latest-tag-commit
-         :latest-commit))
+         :latest-commit
+         :latest-tag-commit))
     (t
      :latest-tag)))

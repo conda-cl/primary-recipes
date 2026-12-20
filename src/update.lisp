@@ -13,7 +13,10 @@
                           line-number))))))
 
 (defun recipe-version (lines)
-  (recipe-lines-match lines "\\s+version: (.*)$"))
+  (let ((version (recipe-lines-match lines "\\s+version: (.*)$")))
+    (if (char= #\" (char version 0))
+        (subseq version 1 (1- (length version)))
+        version)))
 
 (defun recipe-url (lines)
   (recipe-lines-match lines "git: (.*)$"))

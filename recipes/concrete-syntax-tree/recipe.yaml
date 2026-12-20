@@ -24,6 +24,7 @@ requirements:
 tests:
   - script:
       - sbcl --no-userinit --non-interactive
+          --dynamic-space-size 4096
           --eval '(require :asdf)'
           --eval '(asdf:load-system "concrete-syntax-tree")'
           --eval '(asdf:test-system "concrete-syntax-tree")'

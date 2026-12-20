@@ -17,8 +17,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-h25fd6f3_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/sbcl-2.6.9-h7ddf93c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/sbcl-2.6.11-h6b53288_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/alexandria-0.0.0.2026.05.12-h4616a5c_0.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/anaphora-0.9.8-h4616a5c_1.conda
       - conda: https://prefix.dev/common-lisp/common-lisp/noarch/cl-asdf-3.3.7.4-h4616a5c_3.conda
@@ -85,20 +85,20 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 63713
   timestamp: 1785362952714
-- conda: https://conda.anaconda.org/conda-forge/linux-64/sbcl-2.6.9-h7ddf93c_1.conda
-  sha256: fa66d49749644b2cd24d9ea17f694d64a854eb62161eb07ddc0d62f527c2890e
-  md5: 9f675c313ef22eb53350f9c7a8a973c7
+- conda: https://conda.anaconda.org/conda-forge/linux-64/sbcl-2.6.11-h6b53288_0.conda
+  sha256: 50fea312c1fc7a68b9e3f92bd2ccc70f331e364a91bb1534cdb1cc0932b7a720
+  md5: dec6795be33cc914b4ecd0fcb0eb415e
   depends:
-  - __glibc >=2.17,<3.0.a0
   - libgcc >=15
-  - zstd >=1.5.7,<1.6.0a0
+  - __glibc >=2.17,<3.0.a0
+  - zstd >=1.6.0,<1.7.0a0
   license: BSD-2-Clause AND MIT
   run_exports: {}
-  size: 13466436
-  timestamp: 1791630392659
-- conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
-  sha256: 47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60
-  md5: aa459086047c0e5e27023ab19f8cb86a
+  size: 13885274
+  timestamp: 1795977826024
+- conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
+  sha256: 9be09472e95d66a2785b4cea74e7705b3da1e31202d5fcf6127aaa4d8557eb61
+  md5: 8002e3b2017e23ae83c2952332582a29
   depends:
   - __glibc >=2.17,<3.0.a0
   - libzlib >=1.3.2,<2.0a0
@@ -106,90 +106,90 @@ packages:
   license_family: BSD
   run_exports:
     weak:
-    - zstd >=1.5.7,<1.6.0a0
-  size: 601301
-  timestamp: 1786599621503
+    - zstd >=1.6.0,<1.7.0a0
+  size: 507257
+  timestamp: 1795494310130
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/alexandria-0.0.0.2026.05.12-h4616a5c_0.conda
-  sha256: f0ae56c8b62521d7b740df93331767128cffa3fa70985b48e1c11b62f30f3c8e
-  md5: 2e1a5d488bf4bb0ff0f52ced8ef0d829
+  sha256: fe0344c912d1629428defe18bc45259aedf8586cccd971c7ad9a46734b85e1ea
+  md5: 44d204ce9a6e61d6fa78ea2093be21de
   depends:
   - cl-asdf
   license: Unlicense
   run_exports: {}
-  size: 60931
-  timestamp: 1791232290963
+  size: 59069
+  timestamp: 1795850339106
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/anaphora-0.9.8-h4616a5c_1.conda
-  sha256: e984ce2062e054dcb3f9902b89e70af75b3471ac4caee824e2032a1eec561866
-  md5: 9e0d98808a159d17b3d1a07635d1d06e
+  sha256: 3f6206171521ee25b1fc5e9446f3e5187532a5507378f61e81c3e6d31b7cb078
+  md5: 0d897d14fa28aaccb01bbbd8f2ebe9c9
   depends:
   - cl-asdf
   license: LicenseRef-PublicDomain
   run_exports: {}
-  size: 11491
-  timestamp: 1792828903128
+  size: 9692
+  timestamp: 1795850344734
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/cl-asdf-3.3.7.4-h4616a5c_3.conda
-  sha256: 4bdc2eaad180f8a9fb5fefb4862d8e22ad82d325b4f6afe59a4353db994a8fdc
-  md5: b79c99e8690005fb114f0f991abd8fc4
+  sha256: 62599b5819c35a7ac774fc3dc196f32868b8448cc8ff58abd6af1874e0155579
+  md5: ba97375b8a879f96ee87cc19644aaa63
   depends:
   - cl-asdf-configuration >=0.1.0,<1.0a0
   license: MIT
   run_exports: {}
-  size: 458689
-  timestamp: 1791232432245
+  size: 458874
+  timestamp: 1795850445773
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/cl-asdf-configuration-0.1.0-h4616a5c_0.conda
-  sha256: bb4e94e517ba298610eb5ac9eb34bf5323f9e02f353844392a34f5d339433afc
-  md5: 4d6d0225419b206b65e804ab56147228
+  sha256: 2d2a7bc1a9396b328499be7f31289a7b10ca277e6fb56c7f59297e24bdaa780c
+  md5: 376f3e9f54622432a86431897c4f85ef
   license: MIT
   run_exports: {}
-  size: 3241
-  timestamp: 1791232432245
+  size: 3247
+  timestamp: 1795850445773
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/cl-ppcre-2.1.2-h4616a5c_0.conda
-  sha256: c764d0aca07c587d29af9483df72c1fb229f21927877f8fd69b2be816196259a
-  md5: a264cc34b7782fae643b592cb8d40472
+  sha256: 9c032c3f1326d275acf10211997af48319a66b074b67de69f37765a48fc62098
+  md5: 6254c393f6212e7013d0e64e98884e08
   depends:
   - cl-asdf
   - flexi-streams
   license: BSD-2-Clause
   run_exports: {}
-  size: 133302
-  timestamp: 1791232840719
+  size: 131378
+  timestamp: 1795850690741
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/flexi-streams-1.0.20-h4616a5c_0.conda
-  sha256: 9ce2940f10c7455682f26d5014975e5ed13d9d7d04a26a8cdaa10635d3e2c574
-  md5: b34dcd703f864fd46da2e8b37af279f5
+  sha256: a659a2dacaa15bd6c510b7ae601c8b0cfdb46b22e569370ec4eae8695520aa02
+  md5: 5b82e17126035ffe7382a44b5f860c85
   depends:
   - cl-asdf
   - trivial-gray-streams
   license: BSD-2-Clause
   run_exports: {}
-  size: 294343
-  timestamp: 1791233490172
+  size: 292533
+  timestamp: 1795850978286
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/let-plus-0.0.0.2018.03.07-h4616a5c_0.conda
-  sha256: 0660406c70f67f16b33a03bc1b1aeb090ff75f97bbeb18c6c3d3f6ab29f4a97e
-  md5: 286934697398fe0a81f96095b6d6b462
+  sha256: 7f61cc35d8f0c01e410ddfbbcf64ffbbcb5ca311cae2be793f79c9cebc197846
+  md5: a4109f15452d66e8d50066a9ea360d42
   depends:
   - cl-asdf
   - alexandria
   - anaphora
   license: BSL-1.0
   run_exports: {}
-  size: 15453
-  timestamp: 1791233673569
+  size: 13641
+  timestamp: 1795851077776
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/nonreader-interpol-2026.11.29-h4616a5c_0.conda
-  sha256: 889eddc93f445a542e7913448b6dc4a017510b2cff67cab1370b52d56aa07724
-  md5: a10096d9c1061e65807703951cb2af5c
+  sha256: 6dce86a3073c811a30069a3e4de7472c7311a7e1bc57ac36872795a9b63b36ac
+  md5: 5a4d82ba1b9d102e49746c90d7a0cfab
   depends:
   - cl-asdf
   - alexandria
   license: MIT
   run_exports: {}
-  size: 4292
-  timestamp: 1795986105189
+  size: 4304
+  timestamp: 1795986056311
 - conda: https://prefix.dev/common-lisp/common-lisp/noarch/trivial-gray-streams-0.0.0.2026.08.17-h4616a5c_0.conda
-  sha256: 5ef8468012e1b7938b078282e647de894198077031dc929eb32ab52c8839df0e
-  md5: 706b27293900c18707865ce7213c9845
+  sha256: 04e0d710b7d2170b8bd0c527c5c0940acb4a90978a7ef796439b027a768a323a
+  md5: 2154c2a73fc70c79d2487879c3a0a4a3
   depends:
   - cl-asdf
   license: MIT
   run_exports: {}
-  size: 13593
-  timestamp: 1791235061991
+  size: 11808
+  timestamp: 1795851295674
