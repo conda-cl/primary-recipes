@@ -1,0 +1,44 @@
+package:
+  name: xlunit
+  version: 0.0.0.2015.08.29
+
+source:
+  git: http://git.kpe.io/xlunit.git
+  rev: 3805d34b1d8dc77f7e0ee527a2490194292dd0fc
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/xlunit"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "xlunit")'
+          --eval '(asdf:test-system "xlunit-tests")'
+    requirements:
+      run:
+        - sbcl
+
+about:
+  repository: http://git.kpe.io/xlunit.git
+  documentation: http://git.kpe.io/xlunit
+  license: BSD-3-Clause
+  summary: Kevin Rosenberg's testing package for Common Lisp
+  description: |
+    XLUnit provides a unit testing package for Common Lisp.  It it based
+    on the 3 similar packages:
+
+      - JUnit by Kent Beck
+      - XPTest package by OnShore development
+      - CLOS-unit by Sandro Pedrazzini

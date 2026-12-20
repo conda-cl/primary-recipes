@@ -1,0 +1,73 @@
+package:
+  name: checkl
+  version: 0.0.0.2018.03.16
+
+source:
+  git: https://github.com/rpav/CheckL.git
+  rev: 80328800d047fef9b6e32dfe6bdc98396aee3cc9
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/checkl"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - cl-marshal
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "fiveam")'
+          --eval '(asdf:load-system "checkl")'
+          --eval '(asdf:test-system "checkl")'
+    requirements:
+      run:
+        - sbcl
+        - fiveam
+
+about:
+  repository: https://github.com/rpav/CheckL.git
+  documentation: https://github.com/rpav/CheckL/blob/master/doc/intro.md
+  license: LicenseRef-LLGPL
+  license_file: LICENSE
+  summary: Why write programs in Common Lisp but tests like Java? Meet CheckL!
+  description: |
+    Why write programs in Common Lisp but tests like Java?
+
+    Testing is already inherent in this process, all we need is a little bit of Common Lisp magic to take advantage of it. Thus, CheckL:
+
+    ```lisp
+    (defun foo ()
+      (+ 1 1))
+
+    (check () (foo)) ;; => 2
+
+    (defun foo ()
+      (+ 1 2))
+
+    (check () (foo))
+
+    ;     |
+    ;     v
+    ;
+    ; Result 0 has changed: 3
+    ; Previous result: 2
+    ;    \[Condition of type CHECKL::RESULT-ERROR\]
+    ;
+    ; Restarts:
+    ;  0: \[USE-NEW-VALUE\] The new value is correct, use it from now on.
+    ;  1: \[SKIP-TEST\] Skip this, leaving the old value, but continue testing
+    ;  2: \[RETRY\] Retry SLIME interactive evaluation request.
+    ;  3: \[\*ABORT\] Return to SLIME's top level.
+    ;  4: \[TERMINATE-THREAD\] Terminate this thread (#<THREAD "worker" RUNNING {100586AB13}>)
+    ```
+
+    See the documentation for more details.

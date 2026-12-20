@@ -1,0 +1,42 @@
+package:
+  name: cl-marshal
+  version: 0.0.0.2026.04.24
+
+source:
+  git: https://github.com/wlbr/cl-marshal.git
+  rev: 1d07723a0ee0fb48d734bbf68db0000f1cd65440
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/marshal"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "marshal")'
+          --eval '(asdf:load-system "marshal-tests")'
+    requirements:
+      run:
+        - sbcl
+        - xlunit
+
+about:
+  repository: https://github.com/wlbr/cl-marshal.git
+  documentation: https://github.com/wlbr/cl-marshal
+  license: MIT
+  summary: Simple and fast serialization of all kinds of Common Lisp data structures.
+  description: |
+    Simple and fast marshalling of Lisp datastructures. Convert any object into a string representation, put it on a stream an revive it from there. Only minimal changes required to make your CLOS objects serializable. Actually you only need to add 1 method per baseclass.
+
+    See the documentation for more information.

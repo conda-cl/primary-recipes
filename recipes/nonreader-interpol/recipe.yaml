@@ -1,6 +1,6 @@
 package:
   name: nonreader-interpol
-  version: 2026.11.29
+  version: 0.0.0.2026.11.29
 
 source:
   git: https://codeberg.org/digikar/nonreader-interpol.git
