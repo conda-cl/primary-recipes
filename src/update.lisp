@@ -12,11 +12,14 @@
                   (values (subseq line (elt reg-start 0) (elt reg-end 0))
                           line-number))))))
 
+(declaim (ftype (function (list) (values string integer)) recipe-version))
 (defun recipe-version (lines)
-  (let ((version (recipe-lines-match lines "\\s+version: (.*)$")))
-    (if (char= #\" (char version 0))
-        (subseq version 1 (1- (length version)))
-        version)))
+  (multiple-value-bind (version line-number)
+      (recipe-lines-match lines "\\s+version: (.*)$")
+    (values (if (char= #\" (char version 0))
+                (subseq version 1 (1- (length version)))
+                version)
+            line-number)))
 
 (defun recipe-url (lines)
   (recipe-lines-match lines "git: (.*)$"))

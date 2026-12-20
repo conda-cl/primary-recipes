@@ -21,6 +21,7 @@ pkg="$1"
 
 pixi -q run sbcl --noinform --no-userinit --noprint --non-interactive \
      --disable-debugger \
+     --eval '(declaim (optimize debug))' \
      --eval '(require :asdf)' \
      --load rattler-recipe-manager.asd \
      --eval '(handler-bind ((warning (function muffle-warning)))
