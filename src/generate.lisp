@@ -24,6 +24,7 @@
 
 (defun generate-recipe (name git-url &key ref)
   "Clone GIT-URL, write OUTPUT-ROOT/NAME/recipe.yaml, return its pathname."
+  (when (string= ref "") (setf ref nil))
   (let+ ((tmp (uiop:ensure-directory-pathname
                (uiop:run-program '("mktemp" "-d") :output '(:string :stripped t))))
          (src (merge-pathnames "src/" tmp))
