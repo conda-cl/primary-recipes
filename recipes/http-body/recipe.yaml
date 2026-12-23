@@ -1,0 +1,71 @@
+package:
+  name: http-body
+  version: 0.0.0.2026.12.17
+
+source:
+  git: https://github.com/fukamachi/http-body.git
+  rev: 8937c8aef02d50c6b0db4f66bec9edebad50ca3b
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/http-body"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - cl-babel
+    - cl-ppcre
+    - cl-utilities
+    - fast-http
+    - yason
+    - trivial-gray-streams
+    - quri
+    - flexi-streams
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "http-body")'
+          --eval '(asdf:test-system "http-body")'
+    requirements:
+      run:
+        - sbcl
+        - assoc-utils
+        - cl-prove
+        - trivial-utf-8
+
+about:
+  repository: https://github.com/fukamachi/http-body.git
+  documentation: https://github.com/fukamachi/http-body
+  license: BSD-2-Clause
+  summary: HTTP POST data parser for Common Lisp
+  description: |
+    HTTP-Body parses HTTP POST data and returns POST parameters. It supports application/x-www-form-urlencoded, application/json, and multipart/form-data.
+
+    ## Usage
+
+    `http-body` package exports only a function `parse`, which takes exact 2 arguments -- a string of Content-Type and a stream of HTTP POST data.
+
+    ```lisp
+    (http-body:parse "application/x-www-form-urlencoded"
+                     body-stream)
+    ;=> (("name" . "Eitaro"))
+    ;   T
+    ```
+
+    It returns parsed parameters in an association list.
+
+    If the Content-Type of first argument isn't supported, it returns `NIL`.
+
+    ```lisp
+    (http-body:parse "text/plain" body-stream)
+    ;=> NIL
+    ;   NIL
+    ```

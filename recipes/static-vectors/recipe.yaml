@@ -1,0 +1,43 @@
+package:
+  name: static-vectors
+  version: "1.9.3"
+
+source:
+  git: https://github.com/sionescu/static-vectors.git
+  rev: 3d9d89b4950b72e0e5bdacfcdfd366bde72386d2
+  submodules: false
+  target_directory: src
+
+build:
+  noarch: generic
+  script:
+    - DEST="$PREFIX/common-lisp/static-vectors"
+    - mkdir -p "$DEST"
+    - cp -r src/. "$DEST/"
+    - rm -rf "$DEST/.git"
+
+requirements:
+  run:
+    - cl-asdf
+    - alexandria
+    - cl-cffi
+    - cl-cffi-grovel
+
+tests:
+  - script:
+      - sbcl --no-userinit --non-interactive
+          --eval '(require :asdf)'
+          --eval '(asdf:load-system "static-vectors")'
+          --eval '(asdf:test-system "static-vectors")'
+    requirements:
+      run:
+        - sbcl
+        - fiveam
+
+about:
+  repository: https://github.com/sionescu/static-vectors.git
+  documentation: https://github.com/sionescu/static-vectors
+  license: MIT
+  summary: Create vectors allocated in static memory.
+  description: |
+    No description provided.
